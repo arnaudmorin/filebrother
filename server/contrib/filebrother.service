@@ -1,0 +1,18 @@
+# Example systemd unit. Copy to /etc/systemd/system/filebrother.service, adjust
+# User, -root and -data, then: systemctl daemon-reload && systemctl enable --now filebrother
+[Unit]
+Description=FileBrother file server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=filebrother
+ExecStart=/usr/local/bin/filebrother-server -addr :8080 -root /srv/files -data /var/lib/filebrother
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/srv/files /var/lib/filebrother
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
